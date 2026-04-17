@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function isCollector() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "collector";
+    }
+
+    function isClient() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "client";
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow delete: if false;
+    }
+
+    match /pickup_requests/{requestId} {
+      allow create: if isClient() && request.resource.data.clientId == request.auth.uid;
+      allow read: if isAdmin() ||
+        (isClient() && resource.data.clientId == request.auth.uid) ||
+        (isCollector() && resource.data.assignedCollectorId == request.auth.uid);
+      allow update: if isAdmin() ||
+        (isCollector() && resource.data.assignedCollectorId == request.auth.uid) ||
+        (isClient() && resource.data.clientId == request.auth.uid && request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin();
+    }
+
+    match /collection_records/{recordId} {
+      allow read: if isAdmin() ||
+        (isCollector() && resource.data.collectorId == request.auth.uid) ||
+        (isClient() && resource.data.clientId == request.auth.uid);
+      allow create, update: if isAdmin() || isCollector();
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isAdmin();
+      allow delete: if false;
+    }
+  }
+}

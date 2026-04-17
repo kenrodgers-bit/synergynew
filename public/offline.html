@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#166534" />
+    <title>Synergy Offline</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5faf7;
+        --text: #0f2f23;
+        --muted: #567164;
+        --brand: #166534;
+        --brand-dark: #0f3d28;
+        --panel: rgba(255, 255, 255, 0.92);
+        --panel-border: rgba(255, 255, 255, 0.86);
+        --shadow: 0 28px 80px -34px rgba(15, 23, 42, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(circle at top left, rgba(22, 101, 52, 0.14), transparent 28%),
+          radial-gradient(circle at 82% 12%, rgba(212, 171, 85, 0.18), transparent 16%),
+          linear-gradient(180deg, #f9fcfa 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem
+          max(1.5rem, env(safe-area-inset-bottom));
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .panel {
+        width: min(100%, 34rem);
+        border: 1px solid var(--panel-border);
+        border-radius: 2rem;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        padding: 1.5rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        background: rgba(223, 246, 230, 0.88);
+        color: var(--brand-dark);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        padding: 0.65rem 0.9rem;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 1rem 0 0;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      p {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.75;
+      }
+
+      .list {
+        margin: 1.35rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .list li {
+        border-radius: 1.15rem;
+        background: rgba(247, 250, 248, 0.96);
+        padding: 0.9rem 1rem;
+        color: var(--text);
+        font-size: 0.94rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        font-weight: 700;
+        min-height: 3rem;
+        padding: 0 1.1rem;
+        text-decoration: none;
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, #166534 0%, #23925d 100%);
+        color: white;
+        box-shadow: 0 20px 42px -22px rgba(22, 101, 52, 0.5);
+      }
+
+      .button-secondary {
+        background: white;
+        border: 1px solid rgba(203, 213, 225, 0.9);
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <div class="badge">Offline Mode</div>
+      <h1>Synergy is offline right now.</h1>
+      <p>
+        Your connection dropped, but cached Synergy screens and bundled company
+        documents can still be available. Live Firebase updates will resume once
+        the network returns.
+      </p>
+      <ul class="list">
+        <li>Previously opened app screens can load from cache.</li>
+        <li>Bundled Synergy documents remain downloadable offline.</li>
+        <li>New requests and live status updates need a connection.</li>
+      </ul>
+      <div class="actions">
+        <button class="button button-primary" onclick="window.location.reload()">
+          Try again
+        </button>
+        <a class="button button-secondary" href="/">Go home</a>
+      </div>
+    </main>
+  </body>
+</html>
